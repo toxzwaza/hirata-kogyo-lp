@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+  <title>株式会社平田工業 | 鋳造製品のバリすり仕上げ加工</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --accent: #d4a000;
+      --accent-light: #f5c518;
+      --bg-light: #fff7e0;
+      --bg-section: #ffffff;
+      --text-dark: #1a1a1a;
+      --text-muted: #555555;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 85vh;
+      min-height: 500px;
+      max-height: 800px;
+      overflow: hidden;
+      margin-bottom: 0;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0.4) 40%,
+        rgba(0, 0, 0, 0.6) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      max-width: 900px;
+      padding-top: 20px;
+    }
+
+    .hero-logo-wrapper {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+
+    .hero-logo-img {
+      width: 140px;
+      height: 140px;
+      display: block;
+      filter: 
+        brightness(1.1)
+        contrast(1.15);
+    }
+
+    .hero-logo {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      margin: 0;
+    }
+
+    .hero-tagline {
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      opacity: 1;
+      margin-bottom: 60px;
+      text-shadow: 
+        0 1px 3px rgba(0, 0, 0, 0.9),
+        0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-catchcopy h2 {
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+      text-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.8),
+        0 4px 12px rgba(0, 0, 0, 0.5);
+      letter-spacing: 0.05em;
+      line-height: 1.6;
+    }
+
+    .hero-catchcopy p {
+      font-size: 1.1rem;
+      text-shadow: 
+        0 1px 3px rgba(0, 0, 0, 0.8),
+        0 3px 8px rgba(0, 0, 0, 0.4);
+      line-height: 1.8;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    section {
+      background: var(--bg-section);
+      border-radius: 0;
+      padding: 60px 40px;
+      margin-bottom: 2px;
+      box-shadow: none;
+      border: none;
+    }
+
+    section h2 {
+      font-size: 1.3rem;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--accent);
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    section p {
+      margin-bottom: 20px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 2;
+    }
+
+    section p:last-child {
+      margin-bottom: 0;
+    }
+
+    section p strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .philosophy-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #fff9e6 0%, #fff5d6 100%);
+      border-left: 4px solid var(--accent);
+      margin-bottom: 30px;
+    }
+
+    .philosophy {
+      background: var(--bg-section);
+      text-align: center;
+      padding: 80px 40px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .philosophy h2 {
+      color: var(--text-dark);
+    }
+
+    .philosophy p {
+      color: var(--text-dark);
+      font-size: 1.4rem;
+      font-weight: 600;
+      line-height: 2;
+      letter-spacing: 0.02em;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+    }
+
+    .info-table tr {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .info-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .info-table th {
+      text-align: left;
+      padding: 16px 0;
+      width: 120px;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+
+    .info-table td {
+      padding: 16px 0;
+      color: var(--text-muted);
+    }
+
+    .history-list {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    .history-list li {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      color: var(--text-muted);
+      display: flex;
+      gap: 24px;
+    }
+
+    .history-list li:last-child {
+      border-bottom: none;
+    }
+
+    .history-list strong {
+      color: var(--accent);
+      font-weight: 500;
+      min-width: 100px;
+      flex-shrink: 0;
+    }
+
+    .recruit {
+      background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+      border-left: 4px solid var(--accent);
+    }
+
+    .recruit h2 {
+      color: var(--text-dark);
+      border-bottom-color: var(--accent);
+    }
+
+    .profile {
+      margin-top: 40px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .profile h3 {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .image-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      margin: 25px 0;
+      height: 320px;
+    }
+
+    .image-gallery img {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      object-fit: cover;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .image-gallery img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .image-gallery img:first-child {
+      grid-row: 1 / -1;
+    }
+
+    .image-gallery img:nth-child(2) {
+      grid-row: 1 / -1;
+    }
+
+    .image-single {
+      margin: 25px -30px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 0;
+    }
+
+    .image-single img {
+      width: 100%;
+      height: auto;
+      max-height: 500px;
+      object-fit: contain;
+      filter: brightness(0.95);
+    }
+
+    .hero-instagram-btn {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      padding-bottom: 20px;
+    }
+
+    .hero-instagram-btn a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(188, 24, 136, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .hero-instagram-btn a:hover {
+      box-shadow: 0 6px 30px rgba(188, 24, 136, 0.6);
+    }
+
+    .hero-instagram-btn a svg {
+      width: 24px;
+      height: 24px;
+      fill: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+      .image-gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        height: auto;
+        gap: 10px;
+      }
+
+      .image-gallery img {
+        height: 180px;
+      }
+
+      .image-gallery img:first-child,
+      .image-gallery img:nth-child(2) {
+        grid-row: auto;
+      }
+
+      .image-single {
+        margin: 20px -20px;
+      }
+
+      .image-single img {
+        max-height: 300px;
+      }
+    }
+
+    .profile-cols {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .profile-photo img {
+      width: 100%;
+      border-radius: 2px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 600px) {
+      .profile-cols {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .profile-photo img {
+        max-width: 180px;
+        margin: 0 auto;
+        display: block;
+      }
+    }
+
+    footer {
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+      color: var(--text-dark);
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        height: 75vh;
+        min-height: 400px;
+      }
+
+      .hero-logo-wrapper {
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .hero-logo-container {
+        padding: 3px;
+      }
+
+      .hero-logo-img {
+        width: 90px;
+        height: 90px;
+      }
+
+      .hero-logo {
+        font-size: 2rem;
+        letter-spacing: 0.1em;
+      }
+
+      .hero-tagline {
+        font-size: 0.9rem;
+        margin-bottom: 40px;
+      }
+
+      .hero-catchcopy h2 {
+        font-size: 1.4rem;
+      }
+
+      .hero-catchcopy p {
+        font-size: 1rem;
+      }
+
+      section {
+        padding: 20px;
+      }
+
+      .info-table th {
+        display: block;
+        width: 100%;
+        padding-bottom: 5px;
+      }
+
+      .info-table td {
+        display: block;
+        padding-top: 0;
+        padding-bottom: 15px;
+      }
+
+      .philosophy p {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <img src="images/DSC_1151.jpg" alt="平田工業の工場" class="hero-image">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <div class="hero-logo-wrapper">
+          <div class="hero-logo-container">
+            <img src="logo.svg" alt="平田工業ロゴ" class="hero-logo-img">
+          </div>
+          <h1 class="hero-logo">株式会社平田工業</h1>
+        </div>
+        <p class="hero-tagline">鋳造製品のバリすり仕上げ加工</p>
+        <div class="hero-catchcopy">
+          <h2>ものづくりを通じて<br>人と地域と未来を支える</h2>
+          <p>確かな技術と誠実な姿勢で、お客様の信頼に応える仕事を続けています</p>
+        </div>
+      </div>
+      <div class="hero-instagram-btn">
+        <a href="https://www.instagram.com/hirataindustry?igsh=MThveGt6cXoxZjdmdg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">
+          <img src="instagram.svg" alt="Instagram" style="width: 24px; height: 24px;">
+          Instagramを見る
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section>
+      <h2>会社概要</h2>
+      <p>鋳造製品（建設機械、産業用機械、輸送用車両等の部品）の仕上げ加工専門業者です。</p>
+      <div class="image-gallery">
+        <img src="images/DSC_0760.jpg" alt="作業風景">
+        <img src="images/IMG_9181.jpg" alt="製品加工">
+      </div>
+      <table class="info-table">
+        <tr>
+          <th>経営理念</th>
+          <td>バリすりでインフラを支え、お客様を大切に、仲間を大切に</td>
+        </tr>
+        <tr>
+          <th>従業員</th>
+          <td>6名</td>
+        </tr>
+        <tr>
+          <th>取扱製品</th>
+          <td>建設機械部品、産業用機械部品、輸送車両部品</td>
+        </tr>
+      </table>
+      <p style="margin-top: 20px;">多様な製品・形状に対応できる熟練の技術者と、短納期・小ロットにも応える柔軟な体制を整えています。</p>
+    </section>
+
+    <section>
+      <h2>平田工業の存在意義</h2>
+      <p><strong>ものづくりを通じて、人と地域と未来を支える。</strong></p>
+      <p>平田工業は鋳造製品のバリすり仕上げという、地味ながらも必要不可欠な工程を担っています。いわば、見えないところで社会を支える職人集団です。</p>
+      <p>製造現場の最終工程を担う誇りと責任を胸に、確かな技術と誠実な姿勢でお客様の信頼に応える仕事を続けています。</p>
+    </section>
+
+    <section>
+      <h2>平田工業の目指すもの</h2>
+      <p><strong>技術と人、地域が育ち続ける、持続可能なものづくり企業</strong></p>
+      <div class="image-single">
+        <img src="images/IMG_9183.jpg" alt="真備町の工場">
+      </div>
+      <p>私達の新天地・真備町は、2018年に甚大な被害をもたらした西日本豪雨災害で被災した町です。</p>
+      <p>平田工業の工場も一階部分が完全水没した建物ですが、これは単なる再利用ではなく地域への約束です。地元の雇用を取り戻し、"再生の地、真備"から地域とともに立ち上がり発展していく企業を目指します。</p>
+    </section>
+
+    <section>
+      <h2>会社沿革</h2>
+      <ul class="history-list">
+        <li><strong>1964年</strong>初代 平田勇によって創業</li>
+        <li><strong>1987年</strong>二代目 平田健が継承</li>
+        <li><strong>2020年</strong>三代目 平田敦士が継承</li>
+        <li><strong>2025年4月</strong>株式会社設立</li>
+        <li><strong>2025年9月</strong>倉敷市真備町に鉄工所跡地を購入し、新拠点を開設</li>
+      </ul>
+    </section>
+
+    <section class="recruit">
+      <h2>採用情報 ─ 一緒に働く仲間を募集しています</h2>
+      <p>バリすりという仕事は職人色のある職種です。完全手作業で難しい作業ももちろん存在しますが、今まで従業員で経験者の採用はひとりだけです。<strong>未経験の方でも基礎からきちんと学べる環境</strong>があります。</p>
+      <p>私達の手から生まれるモノが社会のインフラや日常の安心を支えています。</p>
+      <p><strong>平田工業は人の成長を一番の誇りに感じる会社です。</strong></p>
+    </section>
+
+    <section>
+      <h2>お問い合わせ</h2>
+      <p>お仕事のご相談、採用に関するお問い合わせなど、お気軽にご連絡ください。</p>
+      <table class="info-table">
+        <tr>
+          <th>メール</th>
+          <td><a href="mailto:hrt25416@gmail.com">hrt25416@gmail.com</a></td>
+        </tr>
+        <tr>
+          <th>電話</th>
+          <td><a href="tel:08080710566">080-8071-0566</a></td>
+        </tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>代表プロフィール</h2>
+      <div class="profile-cols">
+        <div class="profile-photo">
+          <img src="images/representative.jpg" alt="代表 平田敦士">
+        </div>
+        <div class="profile-info">
+          <table class="info-table">
+            <tr>
+              <th>代表</th>
+              <td>平田 敦士</td>
+            </tr>
+            <tr>
+              <th>生年月日</th>
+              <td>1994年9月7日</td>
+            </tr>
+            <tr>
+              <th>出身</th>
+              <td>岡山県岡山市</td>
+            </tr>
+            <tr>
+              <th>経歴</th>
+              <td>
+                高校卒業後、株式会社トンボ学生服に就職。<br>
+                2016年（21歳）退職後、家業の平田工業で働き始める。<br>
+                2017年〜2018年 カーレース（S-FJ）に参戦。地元企業のスポンサードを受け、岡山で2位表彰台、日本一決定戦8位入賞を経験。<br>
+                2019年〜 平田工業一筋で職務に励む。
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>株式会社 平田工業</p>
+  </footer>
+</body>
+</html>
